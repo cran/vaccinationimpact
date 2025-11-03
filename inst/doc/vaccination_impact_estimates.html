@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Vaccination campaign impact</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Vaccination campaign impact</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(vaccinationimpact)</span></code></pre></div>
+<p>This package proposes to assess the impact of vaccination campaigns
+using the following methods:</p>
+<ul>
+<li>Number of events averted by vaccination (NAE)</li>
+<li>Number of events avertable by increasing the vaccine coverage
+(NAbE)</li>
+<li>Number needed to vaccinate (NNV) to prevent one event</li>
+</ul>
+<div id="mathematical-formulas" class="section level1">
+<h1>Mathematical Formulas</h1>
+<div id="number-of-events-averted-by-vaccination-nae" class="section level2">
+<h2>1. Number of events averted by vaccination (NAE)</h2>
+<p>The number of events averted by vaccination at time <span class="math inline">\(t\)</span> is calculated as:</p>
+<p><span class="math display">\[NAE_t = e_{A(t)} \frac{VC_t VE_t}{(1 -
+VC_t VE_t)}\]</span></p>
+<p>with:</p>
+<ul>
+<li><span class="math inline">\(e_{A(t)}\)</span>: Number of events at
+time <span class="math inline">\(t\)</span></li>
+<li><span class="math inline">\(VE_t\)</span>: Vaccine effectiveness at
+time <span class="math inline">\(t\)</span></li>
+<li><span class="math inline">\(VC_t\)</span>: Vaccine coverage at time
+<span class="math inline">\(t\)</span></li>
+</ul>
+</div>
+<div id="number-of-avertable-events-considering-an-increase-in-final-coverage-nabe" class="section level2">
+<h2>2. Number of avertable events considering an increase in final
+coverage (NAbE)</h2>
+<p>The number of averted events with alpha parameter at time <span class="math inline">\(t\)</span>:</p>
+<p><span class="math display">\[NAbE_t(\alpha) = e_{A(t)}
+\frac{VC(\alpha)_t VE_t}{(1 - VC(\alpha)_t VE_t)}\]</span></p>
+<p>with:</p>
+<ul>
+<li><span class="math inline">\(e_{A(t)}\)</span>: Number of events at
+time <span class="math inline">\(t\)</span></li>
+<li><span class="math inline">\(VC(\alpha)_t\)</span>: Hypothetical
+vaccine coverage during time <span class="math inline">\(t\)</span> if
+the vaccine coverage was increased by a factor of alpha parameter</li>
+<li><span class="math inline">\(VE_t\)</span>: Vaccine effectiveness at
+time <span class="math inline">\(t\)</span></li>
+</ul>
+<p><span class="math inline">\(VC(\alpha)_t\)</span> is computed as:</p>
+<p><span class="math display">\[VC_t(\alpha) = \sum_{i=1}^{t} (VC_t -
+VC_{t-1}) \left(1 + \frac{\alpha}{VC_T}\right)\]</span></p>
+<p>with:</p>
+<ul>
+<li><span class="math inline">\(VC_t\)</span>: Vaccine coverage at time
+<span class="math inline">\(t\)</span> (<span class="math inline">\(VC_0
+= 0\)</span>)</li>
+<li><span class="math inline">\(VC_{t-1}\)</span>: Vaccine coverage at
+time <span class="math inline">\(t-1\)</span></li>
+<li><span class="math inline">\(\alpha\)</span>: Increase in final
+vaccine coverage</li>
+<li><span class="math inline">\(VC_T\)</span>: Maximum vaccine coverage
+observed</li>
+</ul>
+</div>
+<div id="number-needed-to-vaccinate-nnv" class="section level2">
+<h2>3. Number Needed to Vaccinate (NNV)</h2>
+<div id="machado-et-al.-method" class="section level3">
+<h3>Machado et al. method</h3>
+<p>The number needed to vaccinate at time <span class="math inline">\(t\)</span> is calculated as:</p>
+<p><span class="math display">\[NNV_t = \frac{1}{R_{B(t)}
+VE_t}\]</span></p>
+<p>where <span class="math display">\[R_{B(t)} = \frac{e_{A(t)} +
+NAE_t}{N_t}\]</span>, <span class="math inline">\(R_{B(t)}\)</span>
+represents the rate of events expected in a counterfactual population
+without a vaccination program</p>
+<p>with:</p>
+<ul>
+<li><span class="math inline">\(VE_t\)</span>: Vaccine effectiveness at
+time <span class="math inline">\(t\)</span></li>
+<li><span class="math inline">\(e_{A(t)}\)</span>: Number of events at
+time <span class="math inline">\(t\)</span></li>
+<li><span class="math inline">\(NAE_t\)</span>: Number of events averted
+by vaccination at time <span class="math inline">\(t\)</span></li>
+<li><span class="math inline">\(N_t\)</span>: Population at risk at time
+<span class="math inline">\(t\)</span></li>
+</ul>
+</div>
+<div id="tuite-and-fisman-method" class="section level3">
+<h3>Tuite and Fisman method</h3>
+<p>The number needed to vaccinate at time <span class="math inline">\(t\)</span> is calculated as:</p>
+<p><span class="math display">\[NNV_t = \frac{v_t}{NAE_t}\]</span></p>
+<p>with:</p>
+<ul>
+<li><span class="math inline">\(v_t\)</span>: Number of vaccinated
+individuals at time <span class="math inline">\(t\)</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="example" class="section level1">
+<h1>Example</h1>
+<p>We use some toy data to illustrate the usage of the package: weekly
+coverage, incidence and vaccine effectiveness are provided in the
+package.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">data</span>(coverage_and_incidence_mock_data)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>coverage <span class="ot">&lt;-</span> coverage_and_incidence_mock_data<span class="sc">$</span>coverage_data</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>incidence <span class="ot">&lt;-</span> coverage_and_incidence_mock_data<span class="sc">$</span>incidence_data</span></code></pre></div>
+<p><strong>Coverage data:</strong></p>
+<p>The coverage values are computed considering a sample size of 1234
+individuals.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">head</span>(coverage)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt;         week number_of_vaccinated weekly_coverage cumulative_coverage</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; 1 2023-10-01                   94      0.07617504          0.07617504</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; 2 2023-10-08                  154      0.12479741          0.20097245</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; 3 2023-10-15                  134      0.10858995          0.30956240</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; 4 2023-10-22                  143      0.11588331          0.42544571</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; 5 2023-10-29                  123      0.09967585          0.52512156</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; 6 2023-11-05                   69      0.05591572          0.58103728</span></span></code></pre></div>
+<p><strong>Incidence data:</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">head</span>(incidence)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt;         week events</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; 1 2023-10-01     45</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; 2 2023-10-08     56</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 3 2023-10-15     48</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; 4 2023-10-22     49</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; 5 2023-10-29     42</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; 6 2023-11-05     35</span></span></code></pre></div>
+<p><strong>Vaccine effectiveness data:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">data</span>(ve_mock_data)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">head</span>(ve_mock_data)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;         week        ve</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; 1 2023-10-02 0.6344967</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; 2 2023-10-09 0.6493827</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 3 2023-10-16 0.7369862</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 4 2023-10-23 0.6604973</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; 5 2023-10-30 0.6610903</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 6 2023-11-06 0.7377342</span></span></code></pre></div>
+<div id="nae" class="section level2">
+<h2>NAE</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>vaccine_effectiveness <span class="ot">&lt;-</span> ve_mock_data<span class="sc">$</span>ve</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>nae <span class="ot">&lt;-</span> <span class="fu">compute_events_averted_by_vaccination</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">number_of_events =</span> incidence<span class="sc">$</span>events,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">cumulative_coverage =</span> coverage<span class="sc">$</span>cumulative_coverage,</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  <span class="at">vaccine_effectiveness =</span> vaccine_effectiveness</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="fu">plot</span>(nae, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Time&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Events averted&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="nabe" class="section level2">
+<h2>NAbE</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>nabe <span class="ot">&lt;-</span> <span class="fu">compute_events_avertable_by_increasing_coverage</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="at">number_of_events =</span> incidence<span class="sc">$</span>events,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">cumulative_coverage =</span> coverage<span class="sc">$</span>cumulative_coverage,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="at">vaccine_coverage_increase =</span> <span class="fl">0.1</span>, <span class="co"># 10% increase in final coverage</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="at">vaccine_effectiveness =</span> vaccine_effectiveness</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">plot</span>(nabe<span class="sc">$</span>new_vaccine_coverage, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Time&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Vaccine coverage with 10% increase&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">plot</span>(nabe<span class="sc">$</span>nabe, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Time&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Events averted&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="nnv" class="section level2">
+<h2>NNV</h2>
+<div id="machado-et-al.-method-1" class="section level3">
+<h3>Machado et al. method</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>sample_size <span class="ot">&lt;-</span> <span class="dv">1234</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>nnv <span class="ot">&lt;-</span> <span class="fu">compute_number_needed_to_vaccinate_machado</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">number_of_events =</span> incidence<span class="sc">$</span>events,</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="at">number_of_events_averted =</span> nae,</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>  <span class="at">population_size =</span> sample_size,</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>  <span class="at">vaccine_effectiveness =</span> vaccine_effectiveness</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>)</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>nnv</span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt;  [1]  41.12997  29.50475  26.92473  27.41407  29.01461  27.30541  30.97586</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt;  [8]  58.08314  60.58614  43.89116  93.86294 160.55538 137.54650 255.03374</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; [15] 230.88015 812.75083 511.59870 314.74289 351.58960 661.23225        NA</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; [22]        NA        NA        NA        NA        NA        NA        NA</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; [29]        NA        NA        NA        NA        NA        NA        NA</span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt; [36]        NA        NA        NA        NA        NA        NA        NA</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt; [43]        NA        NA        NA        NA        NA        NA        NA</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt; [50]        NA        NA        NA</span></span></code></pre></div>
+</div>
+<div id="tuite-and-fisman-method-1" class="section level3">
+<h3>Tuite and Fisman method</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>nnv <span class="ot">&lt;-</span> <span class="fu">compute_number_needed_to_vaccinate_tuite_fisman</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="at">number_of_vaccinated =</span> <span class="fu">cumsum</span>(coverage<span class="sc">$</span>number_of_vaccinated),</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">number_of_events_averted =</span> nae</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>)</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>nnv</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt;  [1]  41.12997  29.50475  26.92473  27.41407  29.01461  27.30541  30.97586</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt;  [8]  58.08314  60.58614  43.89116  93.86294 160.55538 137.54650 255.03374</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt; [15] 230.88015 812.75083 511.59870 314.74289 351.58960 661.23225        NA</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt; [22]        NA        NA        NA        NA        NA        NA        NA</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt; [29]        NA        NA        NA        NA        NA        NA        NA</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt; [36]        NA        NA        NA        NA        NA        NA        NA</span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt; [43]        NA        NA        NA        NA        NA        NA        NA</span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt; [50]        NA        NA        NA</span></span></code></pre></div>
+</div>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>We applied an adapted version of methods used by Foppa et al. and
+Machado et al. for influenza vaccination impact.</p>
+<ul>
+<li><p>Foppa IM, Cheng PY, Reynolds SB, Shay DK, Carias C, Bresee JS, et
+al. Deaths averted by influenza vaccination in the U.S. during the
+seasons 2005/06 through 2013/14. Vaccine. 2015 June
+12;33(26):3003–9.</p></li>
+<li><p>Machado A, Mazagatos C, Dijkstra F, Kislaya I, Gherasim A,
+McDonald SA, et al. Impact of influenza vaccination programmes among the
+elderly population on primary care, Portugal, Spain and the Netherlands:
+2015/16 to 2017/18 influenza seasons. Euro Surveill Bull Eur Sur Mal
+Transm Eur Commun Dis Bull. 2019 Nov;24(45):1900268.</p></li>
+<li><p>Tuite AR, Fisman DN. Number-needed-to-vaccinate calculations:
+fallacies associated with exclusion of transmission. Vaccine. 2013 Jan
+30;31(6):973-8.</p></li>
+</ul>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
